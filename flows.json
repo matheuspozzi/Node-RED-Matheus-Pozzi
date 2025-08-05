@@ -1,0 +1,22 @@
+[
+    {
+        "id": "476d5bc8eeb31463",
+        "type": "function",
+        "z": "c740fe03fc99bdaa",
+        "name": "mensagem_discord",
+        "func": "const cpu = msg.cpu;\nconst memFreeMB = (msg.memFreeKB / 1024).toFixed(2);\nconst memUsedMB = (msg.memUsedKB / 1024).toFixed(2);\nconst memTotalMB = (msg.memTotalKB / 1024).toFixed(2);\nconst diskFreeGB = (msg.diskFreeBytes / 1e9).toFixed(2);\nconst diskUsedGB = (msg.diskUsedBytes / 1e9).toFixed(2);\nconst diskTotalGB = (msg.diskTotalBytes / 1e9).toFixed(2);\nconst now = new Date();\nconst horario = now.toLocaleString('pt-BR');\n\nconst alertaCPU = cpu > 80 ? '⚠️ *Alerta:* Uso de CPU alto!\\n' : '';\n\nmsg.payload = {\n  content: `${alertaCPU}**Status do sistema em ${horario}**\\n` +\n    `• CPU: ${cpu}%\\n` +\n    `• Memória: ${memUsedMB}MB / ${memTotalMB}MB (livre: ${memFreeMB}MB)\\n` +\n    `• Disco (C:): ${diskUsedGB}GB / ${diskTotalGB}GB (livre: ${diskFreeGB}GB)`\n};\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 890,
+        "y": 200,
+        "wires": [
+            [
+                "1cb6b551947c59ee"
+            ]
+        ]
+    }
+]
